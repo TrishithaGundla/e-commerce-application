@@ -1,32 +1,21 @@
 
-import { useEffect, useState } from "react";
-import API from "./services/api";
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+
+import Home from "./components/Home";
+import Login from "./components/Login";
+import Signin from "./components/Signin";
 
 function App() {
-    const [message, setMessage] = useState("Connecting...");
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        API.get("/")
-            .then((response) => {
-                setMessage(response.data.message);
-            })
-            .catch((error) => {
-                console.error(error);
-                setError("Backend connection failed!");
-            });
-    }, []);
-
     return (
-        <div>
-            <h1>E-Commerce Application</h1>
-
-            {error ? (
-                <p>{error}</p>
-            ) : (
-                <p>{message}</p>
-            )}
-        </div>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signin />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 

@@ -1,0 +1,116 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #2563EB;
+    font-family: Arial, sans-serif;
+}
+
+.signinBox {
+    margin: 100px auto;
+    display: flex;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    height: 500px;
+    width: 700px;
+    overflow: hidden;
+    border: 1px solid #2563EB;
+}
+
+.photo {
+    width: 350px;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: 1px solid #2563EB;
+}
+
+.credentials {
+    width: 350px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.message {
+    text-align: center;
+}
+
+h1 {
+    color: #2563EB;
+    padding-top: 20px;
+    margin-bottom: 5px;
+    font-size: 27px;
+}
+
+h2 {
+    color: #555;
+    margin-top: 0;
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.credentials input:not([type="checkbox"]) {
+    height: 40px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: white;
+    margin-top: 15px;
+    padding: 0 12px;
+    border-radius: 5px;
+    border: 1px solid #2563EB;
+    font-size: 15px;
+}
+
+.checkbox {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.checkbox input {
+    height: 16px;
+    width: 16px;
+    margin: 0;
+    accent-color: #2563EB;
+}
+
+.checkbox label {
+    font-size: 13px;
+    color: #333;
+}
+
+#forgot-pass {
+    color: #2563EB;
+    font-size: 13px;
+    text-decoration: none;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+button {
+    margin: 30px auto 0;
+    display: block;
+    height: 42px;
+    width: 60%;
+    border: none;
+    border-radius: 5px;
+    background-color: #2563EB;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1D4ED8;
+}
