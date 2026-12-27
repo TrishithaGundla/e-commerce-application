@@ -1,21 +1,42 @@
-
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+﻿import React from "react";
+import { Routes, Route } from "react-router-dom";
 
 import Home from "./components/Home";
 import Login from "./components/Login";
 import Signin from "./components/Signin";
+import Cart from "./components/Cart";
+import Wishlist from "./components/Wishlist";
+import Profile from "./components/Profile";
+import ProductDetails from "./components/ProductDetails";
+import RecoveryPage from "./components/RecoveryPage";
+import Checkout from "./components/Checkout";
+import OrderConfirmation from "./components/OrderConfirmation";
+import OrderHistory from "./components/OrderHistory";
+import OrderTracking from "./components/OrderTracking";
 
 function App() {
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<Signin />} />
+        <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signin />} />
+
+            <Route path="/forgot-password" element={<RecoveryPage />} />
+            <Route path="/reset-password" element={<RecoveryPage reset />} />
+
+            <Route path="/products/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route
+                path="/order-confirmation/:id"
+                element={<OrderConfirmation />}
+            />
+
+            <Route path="/orders" element={<OrderHistory />} />
+            <Route path="/track-order/:id" element={<OrderTracking />} />
             </Routes>
-        </BrowserRouter>
     );
 }
 

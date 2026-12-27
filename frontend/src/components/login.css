@@ -1,60 +1,23 @@
-.login-container {
-    width: 400px;
-    min-height: 400px;
-    background-color: white;
-    margin: 80px auto;
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-}
-
-.login-container h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
-    color: #222;
-}
-
-.login-container input {
-    width: 100%;
-    height: 45px;
-    margin: 12px 0;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    outline: none;
-    box-sizing: border-box;
-}
-
-.login-container input:focus {
-    border-color: #2563EB;
-}
-
-.login-container button {
-    width: 100%;
-    height: 45px;
-    margin-top: 15px;
-    margin-left: 0px;
-    background-color: #2563EB;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-container button:hover {
-    background-color: #1D4ED8;
-}   
-#signup{
-    margin-top: 20px;
-    cursor: pointer;
-}
+﻿.ae-page { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; background: #f1f5fb; color: #17243b; font-family: Arial, sans-serif; }
+.ae-page * { box-sizing: border-box; }
+.ae-panel { width: min(100%, 460px); background: white; border: 1px solid #dce5f0; border-radius: 20px; box-shadow: 0 12px 36px #1e3a5f12; padding: clamp(24px, 5vw, 38px); }
+.ae-brand { font-weight: 800; color: #2563eb; font-size: 19px; margin-bottom: 22px; }
+.ae-panel h1 { margin: 0; padding: 0; font-size: 30px; color: #17243b; }
+.ae-sub { color: #64748b; margin: 8px 0 24px; line-height: 1.5; }
+.ae-form { display: grid; gap: 15px; }
+.ae-label { display: grid; gap: 6px; color: #334155; font-weight: 600; font-size: 14px; }
+.ae-label input { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px; font: inherit; font-weight: 400; color: #17243b; background: white; }
+.ae-label input:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+.ae-password { position: relative; display: block; }
+.ae-password input { padding-right: 44px; }
+.ae-page .ae-eye { position: absolute; top: 0; right: 0; height: 100%; width: 42px; display: grid; place-items: center; border: 0; background: transparent; color: #64748b; padding: 0; margin: 0; cursor: pointer; }
+.ae-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ae-options { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+.ae-options label { color: #64748b; display: flex; align-items: center; gap: 5px; }
+.ae-page a { color: #2563eb; text-decoration: none; font-weight: 600; }
+.ae-page a:hover { text-decoration: underline; }
+.ae-page .ae-submit, .ae-page .ae-provider { border-radius: 9px; padding: 12px; width: 100%; height: auto; margin: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.ae-page .ae-submit { background: #2563eb; color: white; border: 1px solid #2563eb; }
+.ae-page .ae-provider { background: white; color: #64748b; border: 1px solid #cbd5e1; cursor: not-allowed; }
+.ae-foot { text-align: center; color: #64748b; font-size: 14px; margin: 22px 0 0; }
+@media (max-width: 400px) { .ae-pair { grid-template-columns: 1fr; } }

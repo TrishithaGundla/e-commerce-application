@@ -20,6 +20,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.5",
     "multer": "^2.5.0",
+    "nodemailer": "^11.4.1",
     "nodemon": "^3.1.14"
   }
 }

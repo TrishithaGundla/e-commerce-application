@@ -1,0 +1,32 @@
+.tracking-page { min-height: 100vh; background: #f8fafc; color: #17243b; padding: 32px 16px 56px; }
+.tracking-wrap { max-width: 900px; margin: auto; }
+.tracking-wrap > a { color: #2563eb; text-decoration: none; }
+.tracking-wrap h1 { margin: 16px 0 24px; }
+.tracking-panel { background: white; border: 1px solid #dce5f0; border-radius: 16px; padding: clamp(18px, 3vw, 28px); margin-bottom: 18px; box-shadow: 0 4px 16px #17243b0a; }
+.tracking-panel h2 { margin: 0 0 8px; font-size: 21px; overflow-wrap: anywhere; }
+.tracking-panel p, .tracking-panel address { color: #52647c; }
+.tracking-heading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 12px; }
+.tracking-badge { color: #1d4ed8; background: #dbeafe; border-radius: 20px; padding: 7px 13px; font-size: 14px; font-weight: 600; }
+.tracking-badge.cancelled, .tracking-panel .tracking-cancelled { background: #fee2e2; color: #991b1b; }
+.tracking-cancelled { padding: 12px; border-radius: 8px; }
+.tracking-timeline { display: flex; list-style: none; padding: 14px 0 0; margin: 0; }
+.tracking-timeline li { flex: 1; position: relative; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.tracking-timeline li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 32px; right: 0; height: 3px; background: #e2e8f0; }
+.tracking-timeline li.complete::after { background: #16a34a; }
+.tracking-dot { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #e2e8f0; color: #64748b; }
+.tracking-timeline .complete .tracking-dot { background: #16a34a; color: white; }
+.tracking-timeline .current .tracking-dot { background: #2563eb; color: white; box-shadow: 0 0 0 4px #dbeafe; }
+.tracking-timeline .upcoming { color: #64748b; }
+.tracking-timeline small { display: block; margin-top: 4px; color: #64748b; }
+.tracking-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+.tracking-item img { width: 70px; height: 70px; object-fit: contain; border-radius: 8px; background: #f1f5f9; }
+.tracking-item p { margin: 5px 0; }
+.tracking-total { font-weight: 700; text-align: right; }
+.tracking-panel address { font-style: normal; line-height: 1.5; }
+.orders-track { color: white; background: #2563eb; border-radius: 8px; padding: 9px 15px; text-decoration: none; }
+@media (max-width: 700px) {
+    .tracking-timeline { display: block; }
+    .tracking-timeline li { flex-direction: row; align-items: start; min-height: 58px; gap: 14px; }
+    .tracking-timeline li:not(:last-child)::after { top: 32px; bottom: 0; left: 15px; right: auto; width: 3px; height: auto; }
+    .tracking-dot { flex-shrink: 0; }
+}

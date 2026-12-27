@@ -1,7 +1,10 @@
-import React, {useState} from "react";
+import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
-import './login.css';
+import { AuthContext } from "../context/AuthContext";
+import "./login.css";
+import { Link } from "react-router-dom";
+import { PasswordField } from "./PasswordField";
 
 function Login(){
 
@@ -10,6 +13,7 @@ function Login(){
             email: "",
             password: ""
     });
+    const { setUser } = useContext(AuthContext);
 
     const handleChange = (e) => {
         setFormData({
@@ -20,8 +24,6 @@ function Login(){
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
-        navigate("/");
 
         try {
             const response = await API.post(
@@ -38,9 +40,14 @@ function Login(){
                 JSON.stringify(response.data.user)
             );
 
+            setUser(response.data.user);
+
             alert(response.data.message);
 
             console.log("Logged in user:", response.data.user);
+            localStorage.setItem("token", response.data.token);
+            setUser(response.data.user);
+            navigate("/");
 
         } 
         catch (error) {
@@ -56,23 +63,26 @@ function Login(){
         }
     };
 
-    return(
-        <div className="login-container">
-            <h1 className="welcome-msg">Welcome to ShopEase</h1>
-            <form onSubmit={handleSubmit}>
-                <input id="email" type="text" placeholder="email" value={formData.email} onChange={handleChange} required></input>
-                <input id="password" type="password" placeholder="password" value={formData.password} onChange={handleChange} required></input>
-                <h5 id="forgor-pass">Forgot Password?</h5>
-                <div className="btn">
-                <button type="submit">Login</button>
+    return <main className="ae-page">
+        <section className="ae-panel">
+            <div className="ae-brand">ShopEase</div>
+            <h1>Welcome back</h1>
+            <p className="ae-sub">Sign in to continue shopping.</p>
+            <form className="ae-form" onSubmit={handleSubmit}>
+                <label className="ae-label" htmlFor="email">Email address
+                    <input id="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} required />
+                </label>
+                <PasswordField id="password" label="Password" value={formData.password} onChange={handleChange} autoComplete="current-password" />
+                <div className="ae-options">
+                    <label><input type="checkbox" disabled /> Remember me</label>
+                    <Link to="/forgot-password">Forgot Password?</Link>
                 </div>
-                <h5 id="signup">
-                    Don't have an account?{" "}
-                    <span onClick={() => navigate("/signup")}>Sign up</span>
-                </h5>
+                <button className="ae-submit" type="submit">Login</button>
+                <button className="ae-provider" type="button" disabled title="Google sign-in is not configured">Continue with Google</button>
             </form>
-        </div>
-    );
+            <p className="ae-foot">New to ShopEase? <Link to="/signup">Create an account</Link></p>
+        </section>
+    </main>;
 }
 
 export default Login;

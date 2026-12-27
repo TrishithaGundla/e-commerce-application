@@ -1,0 +1,34 @@
+.seller-report { color: #17243b; padding: clamp(16px, 3vw, 32px); background: #f8fafc; }
+.seller-report h1 { margin: 0 0 12px; font-size: clamp(25px, 3vw, 36px); }
+.seller-report h2 { margin: 0 0 14px; font-size: 20px; }
+.seller-report p { color: #52647c; }
+.seller-filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+.seller-filters label { display: grid; gap: 5px; font-weight: 600; }
+.seller-filters input, .seller-filters select { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font: inherit; color: inherit; }
+.seller-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 18px 0; }
+.seller-metrics article, .seller-report-panel { border: 1px solid #dce5f0; background: white; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px #17243b0a; }
+.seller-metrics article { display: grid; gap: 8px; }
+.seller-metrics span { color: #52647c; font-size: 14px; }
+.seller-metrics strong { color: #1d4ed8; font-size: 24px; }
+.seller-report-panel { margin: 16px 0; }
+.seller-table-scroll { overflow-x: auto; }
+.seller-report table { border-collapse: collapse; width: 100%; text-align: left; }
+.seller-report th, .seller-report td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; }
+.seller-report th { color: #52647c; }
+.seller-bars { list-style: none; padding: 0; display: grid; gap: 14px; }
+.seller-bars li { display: grid; grid-template-columns: 70px minmax(40px, 1fr) auto; align-items: center; gap: 10px; }
+.seller-bar-track { height: 14px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
+.seller-bar-track > div { height: 100%; background: #2563eb; border-radius: inherit; }
+.seller-editor { max-width: 720px; background: white; border: 1px solid #dce5f0; border-radius: 14px; padding: 22px; display: grid; gap: 14px; }
+.seller-editor label { display: grid; gap: 6px; font-weight: 600; color: #17243b; }
+.seller-editor input, .seller-editor select, .seller-editor textarea, .seller-report td input {
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; color: #17243b; background: white; font: inherit;
+}
+.seller-editor textarea { min-height: 90px; resize: vertical; }
+.seller-editor button, .seller-report button { background: #2563eb; color: white; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; font: inherit; }
+.seller-editor button:disabled, .seller-report button:disabled { opacity: .55; cursor: not-allowed; }
+.seller-report td input { width: 90px; }
+@media (max-width: 500px) {
+    .seller-bars li { grid-template-columns: 65px minmax(30px, 1fr); }
+    .seller-bars strong { grid-column: 2; }
+}

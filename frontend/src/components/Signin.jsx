@@ -2,11 +2,15 @@ import React from "react";
 import { useState } from "react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
-import './signin.css';
-import loginPhoto from '../assets/login-photo.png';
+import "./login.css";
+import { Link } from "react-router-dom";
+import { PasswordField } from "./PasswordField";
+import RegistrationExtras from "./RegistrationExtras";
+
 
 function Signin(){
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -22,63 +26,57 @@ function Signin(){
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        navigate("/");
+    setLoading(true);
 
-        try {
-            const response = await API.post(
-                "/auth/register",
-                formData
-            );
+    try {
+        const response = await API.post(
+            "/auth/register",
+            formData
+        );
 
-            alert(response.data.message);
+        alert(response.data.message);
 
-            setFormData({
-                firstName: "",
-                lastName: "",
-                email: "",
-                password: ""
-            });
+        setFormData({
+            firstName: "",
+            lastName: "",
+            email: "",
+            password: ""
+        });
 
-        } 
-        catch (error) {
-            console.log("Registration Error:", error);
-            console.log("Error Response:", error.response?.data);
-            console.log("Error Status:", error.response?.status);
+        navigate("/login");
 
-            alert(
-                error.response?.data?.message ||
-                error.message ||
-                "Registration failed!"
-            );
-        }
-    };
+    } catch (error) {
 
-    return(
-        <div className="signinBox">
-            <div className="photo">
-                <img src={loginPhoto}></img>
-            </div>
-            <div className="credentials">
-                <div className="message">
-                    <h1 id="welcome-msg">Welcome to ShopEase</h1>
-                    <h2 id="shop-msg">Shop Smarter Today</h2>
+        alert(
+            error.response?.data?.message ||
+            "Registration failed!"
+        );
+
+    } finally {
+        setLoading(false);
+    }
+};
+
+    return <main className="ae-page">
+        <section className="ae-panel">
+            <div className="ae-brand">ShopEase</div>
+            <h1>Create an account</h1>
+            <p className="ae-sub">Join ShopEase to start shopping.</p>
+            <form className="ae-form" onSubmit={handleSubmit}>
+                <div className="ae-pair">
+                    <label className="ae-label" htmlFor="firstName">First name<input id="firstName" autoComplete="given-name" value={formData.firstName} onChange={handleChange} required /></label>
+                    <label className="ae-label" htmlFor="lastName">Last name<input id="lastName" autoComplete="family-name" value={formData.lastName} onChange={handleChange} required /></label>
                 </div>
-                <form onSubmit={handleSubmit}>
-                <input id="firstName" type="text" placeholder="First Name" value={formData.firstName} onChange={handleChange} required ></input>
-                <input id="lastName" type="text" placeholder="Last Name" value={formData.lastName} onChange={handleChange} required></input>
-                <input id="email" type="text" placeholder="Email" value={formData.email} onChange={handleChange} required></input>
-                <input id="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required></input>
-                <div className="checkbox">
-                    <input type="checkbox"></input>
-                    <h5 id="remember-me">Remember Me</h5>
-                    <h5 id="forgot-pass">Forgot Password?</h5>
-                </div>
-                <button>Sign in</button>
-                </form>
-            </div>
-        </div>
-    );
+                <label className="ae-label" htmlFor="email">Email address<input id="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} required /></label>
+                <PasswordField id="password" label="Password" value={formData.password} onChange={handleChange} autoComplete="new-password" />
+                <RegistrationExtras />
+                <button className="ae-submit" type="submit" disabled={loading}>{loading ? "Creating account…" : "Create account"}</button>
+                <button className="ae-provider" type="button" disabled title="Google sign-in is not configured">Continue with Google</button>
+            </form>
+            <p className="ae-foot">Already have an account? <Link to="/login">Login</Link></p>
+        </section>
+    </main>;
 }
 export default Signin;
