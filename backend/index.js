@@ -12,8 +12,6 @@ const app = express();
 const allowedOrigins = [
     "http://localhost:5173",
     "https://shopease-frontend-mu.vercel.app",
-    "https://shopease-frontend-lo5wurxxt-trishitha.vercel.app",
-    "https://shopease-frontend-36mv0s3q2-trishitha.vercel.app"
 ];
 
 app.use(cors({
