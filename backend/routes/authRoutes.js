@@ -131,11 +131,14 @@ router.post("/login", async (req, res) => {
         if (!await bcrypt.compare(password, user.password)) {
             return res.status(401).json({ success: false, message: "Incorrect password" });
         }
-        if (user.role === "seller") {
+        if (user.role && user.role !== "customer") {
             return res.status(403).json({
                 success: false,
-                message: "Seller accounts must use the seller login"
+                message: "Use the appropriate login for this account"
             });
+        }
+        if (user.active === false) {
+            return res.status(403).json({ success: false, message: "This account has been deactivated" });
         }
 
         const token = signToken(user._id);
@@ -178,6 +181,9 @@ router.post("/seller/login", async (req, res) => {
                 message: "This account is not a seller account"
             });
         }
+        if (user.active === false) {
+            return res.status(403).json({ success: false, message: "This account has been deactivated" });
+        }
 
         const token = signToken(user._id);
         res.cookie("token", token, cookieOptions);
@@ -196,8 +202,48 @@ router.post("/seller/login", async (req, res) => {
                 phone: user.phone
             }
         });
+
     } catch (error) {
         console.error("Seller Login Error:", error);
+        res.status(500).json({ success: false, message: "Unable to log in" });
+    }
+});
+
+router.post("/admin/login", async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({ success: false, message: "Please enter email and password" });
+        }
+        const user = await User.findOne({ email: email.trim().toLowerCase() });
+        if (!user) {
+            return res.status(404).json({ success: false, message: "Admin account not found" });
+        }
+        if (!await bcrypt.compare(password, user.password)) {
+            return res.status(401).json({ success: false, message: "Incorrect password" });
+        }
+        if (user.role !== "admin") {
+            return res.status(403).json({ success: false, message: "This account is not an admin account" });
+        }
+        if (user.active === false) {
+            return res.status(403).json({ success: false, message: "This account has been deactivated" });
+        }
+        const token = signToken(user._id);
+        res.cookie("token", token, cookieOptions);
+        res.status(200).json({
+            success: true,
+            message: "Admin login successful!",
+            token,
+            user: {
+                id: user._id,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                email: user.email,
+                role: "admin"
+            }
+        });
+    } catch (error) {
+        console.error("Admin Login Error:", error);
         res.status(500).json({ success: false, message: "Unable to log in" });
     }
 });

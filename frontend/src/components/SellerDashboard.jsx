@@ -34,9 +34,21 @@ export default function SellerDashboard() {
     };
 
     useEffect(() => {
-        refresh().catch(failure =>
-            setError(failure.response?.data?.message || "Unable to load seller dashboard.")
-        ).finally(() => setLoading(false));
+        let active = true;
+        API.get("/seller/dashboard")
+            .then(response => {
+                if (!active) return;
+                setData(response.data);
+                setProfileDraft(response.data.profile || {});
+                setError("");
+            })
+            .catch(failure => {
+                if (active) setError(failure.response?.data?.message || "Unable to load seller dashboard.");
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+        return () => { active = false; };
     }, []);
 
     const saveProduct = async draft => {
@@ -53,7 +65,10 @@ export default function SellerDashboard() {
             setEditing(null);
             await refresh();
         } catch (failure) {
-            throw new Error(failure.response?.data?.message || "Could not save product.");
+            throw new Error(
+                failure.response?.data?.message || "Could not save product.",
+                { cause: failure }
+            );
         } finally {
             setSaving(false);
         }

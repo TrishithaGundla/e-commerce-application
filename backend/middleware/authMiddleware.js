@@ -28,6 +28,13 @@ const authenticateUser = async (req, res, next) => {
             });
         }
 
+        if (user.active === false) {
+            return res.status(403).json({
+                success: false,
+                message: "This account has been deactivated"
+            });
+        }
+
         req.user = user;
         next();
 

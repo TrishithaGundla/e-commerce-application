@@ -17,6 +17,9 @@ import SellerRegistration from "./components/SellerRegistration";
 import SellerLogin from "./components/SellerLogin";
 import SellerDashboard from "./components/SellerDashboard";
 import SellerProtectedRoute from "./components/SellerProtectedRoute";
+import AdminLogin from "./components/AdminLogin";
+import AdminDashboard from "./components/AdminDashboard";
+import AdminProtectedRoute from "./components/AdminProtectedRoute";
 
 function App() {
     return (
@@ -48,6 +51,15 @@ function App() {
                     <SellerProtectedRoute>
                         <SellerDashboard />
                     </SellerProtectedRoute>
+                }
+            />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route
+                path="/admin/dashboard"
+                element={
+                    <AdminProtectedRoute>
+                        <AdminDashboard />
+                    </AdminProtectedRoute>
                 }
             />
             </Routes>

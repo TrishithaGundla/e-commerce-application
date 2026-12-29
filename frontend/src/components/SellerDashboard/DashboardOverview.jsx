@@ -2,10 +2,6 @@ import React from "react";
 import { buildSalesReport } from "./salesReport";
 import "./sellerDashboard.css";
 
-const money = value => new Intl.NumberFormat("en-IN", {
-    style: "currency", currency: "INR"
-}).format(value);
-
 // Products and orders are provided by the seller dashboard data layer.
 export default function DashboardOverview({ products, orders, loading = false, error = "" }) {
     if (loading) return <p role="status">Loading dashboard…</p>;
