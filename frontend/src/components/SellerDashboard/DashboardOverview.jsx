@@ -12,16 +12,15 @@ export default function DashboardOverview({ products, orders, loading = false, e
     if (error) return <p role="alert">{error}</p>;
     if (!Array.isArray(products) || !Array.isArray(orders)) return <p>Dashboard data is unavailable.</p>;
     const report = buildSalesReport(orders);
-    const lowStock = products.filter(product => Number(product.stock) < 5).length;
-    const pending = orders.filter(order => !["Delivered", "Cancelled"].includes(order.orderStatus)).length;
+    const inStock = products.filter(product => Number(product.stock) > 0).length;
+    const lowStock = products.filter(product => Number(product.stock) > 0 && Number(product.stock) < 5).length;
     const recent = [...orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
 
     return <section className="seller-report">
         <h1>Dashboard Overview</h1>
         <div className="seller-metrics">
             {[["Total products", products.length], ["Total orders", report.orderCount],
-                ["Pending orders", pending], ["Completed orders", report.deliveredOrders],
-                ["Delivered sales", money(report.revenue)], ["Low stock products", lowStock]]
+                    ["Products in stock", inStock], ["Low-stock products", lowStock]]
                 .map(([label, value]) => <article key={label}><span>{label}</span><strong>{value}</strong></article>)}
         </div>
         <section className="seller-report-panel">

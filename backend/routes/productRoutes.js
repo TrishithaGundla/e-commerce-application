@@ -2,11 +2,16 @@ const express = require("express");
 const router = express.Router();
 
 const Product = require("../models/Product");
+const authenticateUser = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
 // Add a product
-router.post("/add", async (req, res) => {
+router.post("/add", authenticateUser, authorizeRoles("seller"), async (req, res) => {
     try {
-        const product = new Product(req.body);
+        const product = new Product({
+            ...req.body,
+            seller: req.user._id
+        });
 
         await product.save();
 

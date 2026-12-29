@@ -154,6 +154,9 @@ export default function Home() {
                     <span>My Orders</span>
                 </button>
                 {!user && <button className="shop-login" onClick={() => navigate("/login")}>Login</button>}
+                <button onClick={() => navigate("/seller/register")}>
+                    Become a Seller
+                </button>
             </div>
         </header>
         <nav ref={navRef} className="shop-nav" aria-label="Shop navigation">

@@ -37,6 +37,21 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    role: {
+        type: String,
+        enum: ["customer", "seller"],
+        default: "customer"
+    },
+    storeName: {
+        type: String,
+        trim: true,
+        required: function () { return this.role === "seller"; }
+    },
+    storeDescription: {
+        type: String,
+        trim: true,
+        default: ""
+    },
 
     phone: { type: String, default: "" },
     alternatePhone: { type: String, default: "" },

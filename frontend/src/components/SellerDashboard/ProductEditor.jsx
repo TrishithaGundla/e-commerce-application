@@ -5,9 +5,10 @@ const emptyProduct = { name: "", description: "", category: "", subcategory: "",
 const footwear = { Men: ["Shoes", "Running Shoes", "Boots", "Sandals"], Women: ["Shoes", "Heels", "Flats"] };
 
 // A controlled submission boundary lets the dashboard provide its save operation.
-export default function ProductEditor({ product, onSave, onCancel, saving = false }) {
+export default function ProductEditor({ product, onSave, onCancel, onUploadImage, saving = false }) {
     const [draft, setDraft] = useState(() => ({ ...emptyProduct, ...product }));
     const [error, setError] = useState("");
+    const [uploading, setUploading] = useState(false);
     const setField = (field, value) => setDraft(previous => ({ ...previous, [field]: value }));
     const submit = async event => {
         event.preventDefault();
@@ -31,6 +32,20 @@ export default function ProductEditor({ product, onSave, onCancel, saving = fals
                 type: draft.category === "Footwear" ? draft.type : undefined });
         } catch (failure) {
             setError(failure.message || "Could not save the product.");
+        }
+    };
+    const uploadImage = async event => {
+        const file = event.target.files?.[0];
+        if (!file || !onUploadImage) return;
+        setError("");
+        setUploading(true);
+        try {
+            const image = await onUploadImage(file);
+            setField("image", image);
+        } catch (failure) {
+            setError(failure.message || "Could not upload the image.");
+        } finally {
+            setUploading(false);
         }
     };
     return <form className="seller-editor" onSubmit={submit}>
@@ -57,9 +72,11 @@ export default function ProductEditor({ product, onSave, onCancel, saving = fals
         </label>}
         <label>Price (INR)<input required type="number" min="0" step="0.01" value={draft.price} onChange={event => setField("price", event.target.value)} /></label>
         <label>Stock<input required type="number" min="0" step="1" value={draft.stock} onChange={event => setField("stock", event.target.value)} /></label>
+        <label>Product image<input type="file" accept="image/*" onChange={uploadImage} disabled={uploading} /></label>
         <label>Image URL<input required value={draft.image} onChange={event => setField("image", event.target.value)} /></label>
+        {uploading && <p role="status">Uploading image…</p>}
         <div className="seller-filters">
-            <button type="submit" disabled={saving || !onSave}>{saving ? "Saving…" : "Save product"}</button>
+            <button type="submit" disabled={saving || uploading || !onSave}>{saving ? "Saving…" : "Save product"}</button>
             {onCancel && <button type="button" disabled={saving} onClick={onCancel}>Cancel</button>}
         </div>
     </form>;

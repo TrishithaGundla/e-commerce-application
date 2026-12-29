@@ -13,6 +13,10 @@ import Checkout from "./components/Checkout";
 import OrderConfirmation from "./components/OrderConfirmation";
 import OrderHistory from "./components/OrderHistory";
 import OrderTracking from "./components/OrderTracking";
+import SellerRegistration from "./components/SellerRegistration";
+import SellerLogin from "./components/SellerLogin";
+import SellerDashboard from "./components/SellerDashboard";
+import SellerProtectedRoute from "./components/SellerProtectedRoute";
 
 function App() {
     return (
@@ -36,6 +40,16 @@ function App() {
 
             <Route path="/orders" element={<OrderHistory />} />
             <Route path="/track-order/:id" element={<OrderTracking />} />
+            <Route path="/seller/register" element={<SellerRegistration />} />
+            <Route path="/seller/login" element={<SellerLogin />} />
+            <Route
+                path="/seller/dashboard"
+                element={
+                    <SellerProtectedRoute>
+                        <SellerDashboard />
+                    </SellerProtectedRoute>
+                }
+            />
             </Routes>
     );
 }
