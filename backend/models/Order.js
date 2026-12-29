@@ -1,5 +1,66 @@
-
 const mongoose = require("mongoose");
+
+const fulfillmentHistorySchema = new mongoose.Schema(
+    {
+        status: {
+            type: String,
+            enum: [
+                "Placed",
+                "Confirmed",
+                "Packed",
+                "Shipped",
+                "Out for Delivery",
+                "Delivered",
+                "Cancelled"
+            ],
+            required: true
+        },
+        changedAt: {
+            type: Date,
+            default: Date.now
+        },
+        changedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            default: null
+        }
+    },
+    { _id: false }
+);
+
+const fulfillmentSchema = new mongoose.Schema(
+    {
+        seller: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+        items: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Product",
+                required: true
+            }
+        ],
+        status: {
+            type: String,
+            enum: [
+                "Placed",
+                "Confirmed",
+                "Packed",
+                "Shipped",
+                "Out for Delivery",
+                "Delivered",
+                "Cancelled"
+            ],
+            default: "Placed"
+        },
+        history: {
+            type: [fulfillmentHistorySchema],
+            default: []
+        }
+    }
+);
 
 const orderSchema = new mongoose.Schema(
     {
@@ -16,12 +77,33 @@ const orderSchema = new mongoose.Schema(
                     ref: "Product",
                     required: true
                 },
-                name: { type: String, required: true },
-                image: { type: String },
-                price: { type: Number, required: true },
-                quantity: { type: Number, required: true }
+                seller: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: "User",
+                    default: null
+                },
+                name: {
+                    type: String,
+                    required: true
+                },
+                image: {
+                    type: String
+                },
+                price: {
+                    type: Number,
+                    required: true
+                },
+                quantity: {
+                    type: Number,
+                    required: true
+                }
             }
         ],
+
+        fulfillments: {
+            type: [fulfillmentSchema],
+            default: []
+        },
 
         shippingAddress: {
             fullName: String,
