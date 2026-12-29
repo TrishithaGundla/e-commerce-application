@@ -16,23 +16,24 @@ const dateTime = value => {
 
 export default function OrderTracking() {
     const { id } = useParams();
-    const [result, setResult] = useState({ loading: true });
+    const [result, setResult] = useState(null);
     const [retry, setRetry] = useState(0);
+    const requestKey = JSON.stringify([id, retry]);
 
     useEffect(() => {
         const controller = new AbortController();
-        setResult({ loading: true });
         API.get("/orders/my-orders", { signal: controller.signal }).then(response => {
             if (controller.signal.aborted) return;
             const order = (response.data.orders || []).find(item => String(item._id) === id);
-            setResult(order ? { order } : { error: "Order not found." });
+            setResult(order ? { key: requestKey, order } : { key: requestKey, error: "Order not found." });
         }).catch(() => {
-            if (!controller.signal.aborted) setResult({ error: "Unable to load order tracking." });
+            if (!controller.signal.aborted) setResult({ key: requestKey, error: "Unable to load order tracking." });
         });
         return () => controller.abort();
-    }, [id, retry]);
+    }, [id, requestKey]);
 
-    const { order, loading, error } = result;
+    const { order, error } = result?.key === requestKey ? result : {};
+    const loading = result?.key !== requestKey;
     const current = stages.indexOf(order?.orderStatus);
     const history = Array.isArray(order?.statusHistory) ? order.statusHistory : [];
     const address = order?.shippingAddress;
@@ -41,6 +42,7 @@ export default function OrderTracking() {
         <div className="tracking-wrap">
             <Link to="/orders">← My Orders</Link>
             <h1>Track Order</h1>
+            <button onClick={() => setRetry(value => value + 1)} disabled={loading}>Refresh tracking</button>
             {loading && <p role="status">Loading tracking details…</p>}
             {error && <div className="tracking-panel" role="alert">
                 <p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Try again</button>
@@ -57,8 +59,7 @@ export default function OrderTracking() {
                         : current >= 0 && <ol className="tracking-timeline">
                             {stages.map((stage, index) => {
                                 const entry = history.find(item => item.status === stage);
-                                const timestamp = dateTime(entry?.updatedAt || entry?.date)
-                                    || (stage === "Placed" ? dateTime(order.createdAt) : "");
+                                const timestamp = dateTime(entry?.changedAt || entry?.updatedAt || entry?.date);
                                 return <li key={stage} className={index === current ? "current" : index < current ? "complete" : "upcoming"}
                                     aria-current={index === current ? "step" : undefined}>
                                     <span className="tracking-dot">{index <= current ? <Check size={16} /> : index + 1}</span>
